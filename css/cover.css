@@ -487,9 +487,12 @@ body.page-watch .cover-container {
     position: absolute;
     bottom: 5px;
     right: 6px;
+    padding: 0.1rem 0.35rem;
     font-family: 'Courier New', monospace;
     font-size: 0.65rem;
-    color: rgba(255, 255, 255, 0.28);
+    color: #e8e8e8;
+    background: rgba(17, 17, 17, 0.85);
+    border-radius: 2px;
     letter-spacing: 0.1em;
     pointer-events: none;
 }
