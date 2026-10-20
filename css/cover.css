@@ -354,6 +354,9 @@ body.page-watch .cover-container {
     align-items: center;
     justify-content: center;
     padding: 1rem 2rem 2rem;
+    /* The glow behind the screen (::before) reaches 100px past each side;
+       clip it so narrow screens don't scroll sideways (WCAG 1.4.10 Reflow) */
+    overflow-x: clip;
 }
 
 .theater-label {
@@ -376,6 +379,13 @@ body.page-watch .cover-container {
     background: radial-gradient(ellipse at center, rgba(255, 210, 120, 0.1) 0%, transparent 65%);
     pointer-events: none;
     z-index: -1;
+}
+
+/* Focus ring around the video player. CSS can't detect focus inside the
+   YouTube iframe, so a small script in watch.html adds .player-focused */
+.theater-screen.player-focused {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
 }
 
 .theater-meta {

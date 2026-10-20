@@ -52,5 +52,22 @@
         <p>Copyright &copy; Allison Clark</p>
     </footer>
 </div>
+<script>
+    // CSS focus selectors can't see focus inside a cross-origin iframe, so add a
+    // class while the YouTube player has keyboard focus and draw the ring in CSS.
+    (function () {
+        var screen = document.querySelector('.theater-screen');
+        var frame = screen && screen.querySelector('iframe');
+        if (!frame) return;
+        window.addEventListener('blur', function () {
+            setTimeout(function () {
+                screen.classList.toggle('player-focused', document.activeElement === frame);
+            }, 0);
+        });
+        window.addEventListener('focus', function () {
+            screen.classList.remove('player-focused');
+        });
+    })();
+</script>
 </body>
 </html>
